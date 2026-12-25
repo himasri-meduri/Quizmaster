@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import Logo from '../components/Logo.jsx';
@@ -99,7 +99,7 @@ export default function Quiz() {
       </div>
     );
   }
-  if (!questions.length) return <div className="center-screen">Loading quiz…</div>;
+  if (!questions.length) return <div className="center-screen">Loading quizâ€¦</div>;
 
   const q = questions[idx];
   const isLast = idx + 1 === questions.length;
@@ -160,7 +160,7 @@ export default function Quiz() {
             </div>
 
             <div className="quiz-actions">
-              <button className="btn btn-outline inline" onClick={() => go(idx - 1)} disabled={idx === 0}>← Previous</button>
+              <button className="btn btn-outline inline" onClick={() => go(idx - 1)} disabled={idx === 0}>â† Previous</button>
               <button className={`btn btn-review inline ${marked[q._id] ? 'on' : ''}`} onClick={toggleMark}>
                 {marked[q._id] ? 'Unmark review' : 'Mark for review'}
               </button>
@@ -168,10 +168,10 @@ export default function Quiz() {
               <span className="spacer" />
               {isLast ? (
                 <button className="btn btn-primary inline" onClick={confirmSubmit} disabled={submitting}>
-                  {submitting ? 'Saving…' : 'Submit quiz'}
+                  {submitting ? 'Savingâ€¦' : 'Submit quiz'}
                 </button>
               ) : (
-                <button className="btn btn-primary inline" onClick={() => go(idx + 1)}>Next →</button>
+                <button className="btn btn-primary inline" onClick={() => go(idx + 1)}>Next â†’</button>
               )}
             </div>
             {submitError && <div className="error">{submitError}</div>}
@@ -198,7 +198,7 @@ export default function Quiz() {
               ))}
             </div>
             <button className="btn btn-primary submit-all" onClick={confirmSubmit} disabled={submitting}>
-              {submitting ? 'Saving…' : 'Submit quiz'}
+              {submitting ? 'Savingâ€¦' : 'Submit quiz'}
             </button>
           </aside>
         </div>
@@ -206,3 +206,4 @@ export default function Quiz() {
     </>
   );
 }
+

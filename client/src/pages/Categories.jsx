@@ -94,7 +94,7 @@ export default function Categories() {
             <div className="cat-body">
               <strong>{c.name}</strong>
               <span className="muted small">{c.questions} questions · 30 sec each</span>
-              <span className="cat-start">Start quiz →</span>
+              <span className="cat-start">Start quiz</span>
             </div>
           </button>
         ))}
@@ -102,3 +102,4 @@ export default function Categories() {
     </main>
   );
 }
+

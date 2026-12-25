@@ -544,3 +544,36 @@ th { font-size: 12px; }
 .leaderboard-table td {
   font-weight: 500;
 }
+
+/* ===== Quiz header buttons ===== */
+.exit-button {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.exit-button:hover {
+  background-color: var(--teal-dark) !important;
+}
+
+/* ===== Quiz bottom actions ===== */
+.btn-outline,
+.quiz-actions button:first-child {
+  font-weight: 700 !important;
+}
+
+/* Clear answer + Previous bold */
+.link-btn,
+.clear-btn,
+button.btn-outline {
+  font-weight: 700 !important;
+}
+
+/* Ensure Next button text is bold */
+.btn-primary {
+  font-weight: 700 !important;
+}
