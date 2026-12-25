@@ -1,4 +1,4 @@
-const router = require('express').Router();
+﻿const router = require('express').Router();
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -192,4 +192,37 @@ router.get('/me', auth, async (req, res) => {
   res.json({ user: publicUser(user) });
 });
 
+// ---------- Direct password reset (no 6-digit code, works logged out) ----------
+router.post('/reset-password-direct', limitReset, async (req, res) => {
+  try {
+    const { email, password, confirmPassword } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and new password are required' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
+    }
+    if (confirmPassword !== undefined && password !== confirmPassword) {
+      return res.status(400).json({ message: 'Passwords do not match' });
+    }
+
+    const user = await User.findOne({ email: normEmail(email) });
+    if (!user) {
+      return res.status(404).json({ message: 'No account found with that email' });
+    }
+
+    user.password = await bcrypt.hash(password, 10);
+    user.resetTokenHash = undefined;
+    user.resetTokenExpires = undefined;
+    user.resetRequestedAt = undefined;
+    user.resetAttempts = 0;
+    await user.save();
+
+    res.json({ message: 'Password updated. You can now log in.' });
+  } catch (err) {
+    console.error('Direct reset error:', err.message);
+    res.status(500).json({ message: 'Could not reset your password. Please try again' });
+  }
+});
 module.exports = router;
+

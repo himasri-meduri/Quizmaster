@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #f0eee8;
   --card: #fbf9f4;
   --line: #e7e3d9;
@@ -340,3 +340,207 @@ th { font-size: 12px; }
 .dev-box { background: #fff4d6; color: #6b5a2e; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin: 6px 0 2px; }
 .inline-link { color: var(--teal); font-weight: 600; font-size: 13px; }
 .auth-form input[inputmode='numeric'] { letter-spacing: 6px; font-size: 18px; font-weight: 600; }
+
+/* ===== FINAL OVERRIDES: bold black nav + teal boxes ===== */
+.nav-tabs a,
+.nav-tabs a.active,
+.nav-tabs a:visited {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.nav-name {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Log out / Sign out green rectangular button */
+.nav-user button,
+.nav-user a,
+.nav-user .link-btn,
+.logout-btn {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+  margin-left: 10px !important;
+  text-decoration: none !important;
+}
+
+.nav-user button:hover,
+.nav-user a:hover,
+.nav-user .link-btn:hover,
+.logout-btn:hover {
+  background-color: var(--teal-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Start quiz teal green box */
+.cat-start {
+  display: inline-block !important;
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  margin-top: 12px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.cat-start:hover {
+  background-color: var(--teal-dark) !important;
+  color: #ffffff !important;
+}
+
+/* ===== Category image cards ===== */
+.cat-card {
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column;
+}
+
+.cat-img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+}
+
+.cat-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.cat-body strong {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.cat-body .cat-start {
+  align-self: flex-start;
+  margin-top: 10px !important;
+}
+
+
+
+/* ===== Leaderboard podium cards ===== */
+.podium-new {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  margin: 20px auto 36px;
+  max-width: 900px;
+}
+
+.podium-new-card {
+  position: relative;
+  width: 250px;
+  padding: 28px 20px 24px;
+  border-radius: 18px;
+  background: var(--card);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(60, 70, 60, .08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.podium-new-card.rank-1 {
+  width: 280px;
+  padding-top: 42px;
+  padding-bottom: 34px;
+  border: 2px solid var(--teal);
+  background: linear-gradient(180deg, var(--mint-soft) 0%, var(--card) 100%);
+  transform: translateY(-16px);
+}
+
+/* Override old rank colors for podium cards only */
+.podium-new-card.rank-1,
+.podium-new-card.rank-2,
+.podium-new-card.rank-3 {
+  background: var(--card);
+}
+.podium-new-card.rank-1 {
+  background: linear-gradient(180deg, var(--mint-soft) 0%, var(--card) 100%);
+}
+
+.you-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--teal);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.medal {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 6px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.1);
+}
+
+.medal-1 { background: #f2b705; border: 4px solid #ffe28a; }
+.medal-2 { background: #9aa7b0; border: 4px solid #d7e0e6; }
+.medal-3 { background: #cd7f32; border: 4px solid #f3c79b; }
+
+.podium-rank-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.podium-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.podium-pts {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.podium-pts .star {
+  color: #f2b705;
+}
+
+/* Teal table header */
+.leaderboard-table thead tr {
+  background: var(--teal);
+}
+
+.leaderboard-table th {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 14px 18px;
+}
+
+.leaderboard-table td {
+  font-weight: 500;
+}

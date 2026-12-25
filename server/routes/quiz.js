@@ -1,8 +1,8 @@
-const router = require('express').Router();
+﻿const router = require('express').Router();
 const mongoose = require('mongoose');
 const auth = require('../middleware/auth');
 const Question = require('../models/Question');
-const Attempt = require('../models/Attempt');
+
 const { getLeaderboard } = require('../utils/leaderboard');
 const wrap = require('../utils/asyncHandler');
 
@@ -88,4 +88,8 @@ router.post('/:category/submit', async (req, res) => {
   }
 });
 
+
 module.exports = router;
+
+
+
