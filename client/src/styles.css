@@ -664,3 +664,39 @@ header button:hover {
   border-radius: 8px !important;
   padding: 10px 18px !important;
 }
+
+/* ===== Quiz button fixes ===== */
+.quiz-actions .btn-outline,
+.quiz-actions .link-btn {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+.quiz-actions .link-btn:disabled {
+  color: #000000 !important;
+  opacity: 0.45;
+  font-weight: 700 !important;
+}
+.quiz-bar .btn-primary {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+
+/* ===== Quiz button polish ===== */
+.quiz-actions .btn-outline,
+.quiz-actions .link-btn {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+.quiz-actions .link-btn:disabled {
+  color: #000000 !important;
+  opacity: 0.45;
+  font-weight: 700 !important;
+}
+.quiz-bar .btn-primary {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+}

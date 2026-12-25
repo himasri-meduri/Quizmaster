@@ -85,6 +85,7 @@ export default function Quiz() {
   };
 
   const go = (i) => {
+    if (i < 0 || i >= questions.length) return;
     setIdx(i);
     setVisited((v) => ({ ...v, [questions[i]._id]: true }));
   };
@@ -132,7 +133,7 @@ export default function Quiz() {
       <header className="navbar quiz-bar">
         <Logo />
         <span className="muted">{category} Quiz</span>
-        <button className="btn btn-outline small" onClick={exit}>Exit quiz</button>
+        <button className="btn btn-primary small" onClick={exit}>Exit quiz</button>
       </header>
 
       <main className="center-screen top">
@@ -160,21 +161,55 @@ export default function Quiz() {
             </div>
 
             <div className="quiz-actions">
-              <button className="btn btn-outline inline" onClick={() => go(-1)}>Previous</button>
-              <button className={`btn btn-review inline ${marked[q._id] ? 'on' : ''}`} onClick={toggleMark}>
-                {marked[q._id] ? 'Unmark review' : 'Mark for review'}
+              <button
+                type="button"
+                className="btn btn-outline inline"
+                style={{ color: "#000", fontWeight: 700 }}
+                onClick={() => { if (idx > 0) go(idx - 1); }}
+                disabled={idx === 0}
+              >
+                Previous
               </button>
-              <button className="link-btn" onClick={clear} disabled={!isAnswered(q)}>Clear answer</button>
+
+              <button
+                type="button"
+                className={`btn btn-review inline ${marked[q._id] ? "on" : ""}`}
+                onClick={toggleMark}
+              >
+                {marked[q._id] ? "Unmark review" : "Mark for review"}
+              </button>
+
+              <button
+                type="button"
+                className="link-btn"
+                style={{ color: "#000", fontWeight: 700 }}
+                onClick={clear}
+                disabled={!isAnswered(q)}
+              >
+                Clear answer
+              </button>
+
               <span className="spacer" />
+
               {isLast ? (
-                <button className="btn btn-primary inline" onClick={confirmSubmit} disabled={submitting}>
-                  {submitting ? 'Savingâ€¦' : 'Submit quiz'}
+                <button
+                  type="button"
+                  className="btn btn-primary inline"
+                  onClick={confirmSubmit}
+                  disabled={submitting}
+                >
+                  {submitting ? "Saving…" : "Submit quiz"}
                 </button>
               ) : (
-                <button className="btn btn-primary inline" onClick={() => go(idx + 1)}>Next</button>
+                <button
+                  type="button"
+                  className="btn btn-primary inline"
+                  onClick={() => go(idx + 1)}
+                >
+                  Next
+                </button>
               )}
-            </div>
-            {submitError && <div className="error">{submitError}</div>}
+            </div>{submitError && <div className="error">{submitError}</div>}
           </section>
 
           <aside className="card palette">
@@ -206,6 +241,10 @@ export default function Quiz() {
     </>
   );
 }
+
+
+
+
 
 
 
