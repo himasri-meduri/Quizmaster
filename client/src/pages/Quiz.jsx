@@ -160,7 +160,7 @@ export default function Quiz() {
             </div>
 
             <div className="quiz-actions">
-              <button className="btn btn-outline inline" onClick={() => go(idx - 1)} disabled={idx === 0}>â† Previous</button>
+              <button className="btn btn-outline inline" onClick={() => go(-1)}>Previous</button>
               <button className={`btn btn-review inline ${marked[q._id] ? 'on' : ''}`} onClick={toggleMark}>
                 {marked[q._id] ? 'Unmark review' : 'Mark for review'}
               </button>
@@ -171,7 +171,7 @@ export default function Quiz() {
                   {submitting ? 'Savingâ€¦' : 'Submit quiz'}
                 </button>
               ) : (
-                <button className="btn btn-primary inline" onClick={() => go(idx + 1)}>Next â†’</button>
+                <button className="btn btn-primary inline" onClick={() => go(idx + 1)}>Next</button>
               )}
             </div>
             {submitError && <div className="error">{submitError}</div>}
@@ -206,4 +206,7 @@ export default function Quiz() {
     </>
   );
 }
+
+
+
 

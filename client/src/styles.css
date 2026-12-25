@@ -577,3 +577,90 @@ button.btn-outline {
 .btn-primary {
   font-weight: 700 !important;
 }
+
+/* ===== Quiz top Exit button: teal ===== */
+.exit-button,
+.quiz-bar button,
+header button {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.exit-button:hover,
+.quiz-bar button:hover,
+header button:hover {
+  background-color: var(--teal-dark) !important;
+}
+
+/* ===== Previous, Clear answer, Next bold ===== */
+.quiz-actions button,
+.quiz-foot button,
+.btn-outline,
+.link-btn {
+  font-weight: 700 !important;
+}
+
+/* ===== Previous & Clear answer: black and bold ===== */
+.quiz-actions .btn-outline,
+.quiz-actions button:first-child,
+.quiz-actions .link-btn {
+  color: #000000 !important;
+  font-weight: 700 !important;
+  border-color: #000000 !important;
+}
+
+/* Clear answer bold black even when disabled (lighter look) */
+.quiz-actions .link-btn:disabled {
+  color: #000000 !important;
+  opacity: 0.45;
+  font-weight: 700 !important;
+}
+
+/* Make sure Next stays bold, no arrow */
+.quiz-actions .btn-primary {
+  font-weight: 700 !important;
+}
+
+/* Exit quiz teal (kept) */
+.exit-button,
+.quiz-bar button {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 18px !important;
+}
+.exit-button:hover {
+  background-color: var(--teal-dark) !important;
+}
+
+/* ===== Previous & Clear answer: black and bold ===== */
+.quiz-actions .btn-outline,
+.quiz-actions button:first-child,
+.quiz-actions .link-btn {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.quiz-actions .link-btn:disabled {
+  color: #000000 !important;
+  opacity: 0.45;
+  font-weight: 700 !important;
+}
+
+/* Exit quiz teal */
+.exit-button,
+.quiz-bar button {
+  background-color: var(--teal) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 18px !important;
+}
