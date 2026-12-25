@@ -1,6 +1,8 @@
-export async function api(path, { method = 'GET', body } = {}) {
+﻿export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('qm_token');
-  const res = await fetch(`/api${path}`, {
+  const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+  const res = await fetch(`${BASE}${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
@@ -8,9 +10,10 @@ export async function api(path, { method = 'GET', body } = {}) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(data.message || `Request failed (${res.status}). If this keeps happening, restart the server so it runs the latest code.`);
+    const err = new Error(data.message || `Request failed (${res.status})`);
     err.status = res.status;
     throw err;
   }
